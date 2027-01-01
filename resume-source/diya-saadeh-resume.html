@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diya Saadeh — Resume</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --ink: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --accent: #059669;
+      --accent-dark: #065f46;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --line: #e2e8f0;
+      --panel: #f8fafc;
+      --navy: #0b1220;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-size: 9.2pt;
+      line-height: 1.42;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 10.5mm 14mm 10mm 14mm;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Top Accent Bar */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4.5px;
+      background: linear-gradient(90deg, #059669 0%, #0891b2 100%);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 8.5px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 9px;
+    }
+
+    .header-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .name {
+      font-size: 22pt;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      line-height: 1.08;
+    }
+
+    .role {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-top: 3px;
+      letter-spacing: 0.01em;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      margin-top: 8px;
+      font-size: 8.5pt;
+      color: var(--body);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      color: var(--body);
+    }
+
+    .contact-dot {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .portrait-wrap {
+      width: 66px;
+      height: 66px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      background: #e2e8f0;
+    }
+
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      transform: scale(1.45);
+      transform-origin: center 16%;
+      display: block;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 8.5px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 9.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--navy);
+      margin-bottom: 5px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 12px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #059669 0%, #0891b2 100%);
+    }
+
+    /* Summary */
+    .summary-text {
+      color: var(--body);
+      font-size: 9pt;
+      line-height: 1.46;
+      text-align: left;
+    }
+
+    /* Skills Matrix */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 8px;
+      font-size: 8.55pt;
+      line-height: 1.38;
+      align-items: baseline;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .skill-val {
+      color: var(--body);
+    }
+
+    /* Experience & Education Items */
+    .entry {
+      margin-bottom: 7px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .entry-title {
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .entry-org {
+      font-weight: 600;
+      color: var(--accent-dark);
+      font-size: 8.8pt;
+    }
+
+    .entry-date {
+      font-size: 8.3pt;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-meta {
+      font-size: 8.3pt;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .bullets {
+      margin-top: 3.5px;
+      padding-left: 14px;
+      color: var(--body);
+      font-size: 8.4pt;
+      line-height: 1.36;
+    }
+
+    .bullets li {
+      margin-bottom: 2px;
+    }
+
+    .bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    /* Project Items */
+    .project-item {
+      margin-bottom: 6.5px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .project-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .project-name {
+      font-size: 9.5pt;
+      font-weight: 750;
+      color: var(--navy);
+    }
+
+    .project-sub {
+      font-size: 8.4pt;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .project-stack {
+      font-size: 7.9pt;
+      color: var(--muted);
+      margin-top: 1.5px;
+      font-family: "Consolas", "Cascadia Code", ui-monospace, monospace;
+    }
+
+    /* Page 2 Mini Header */
+    .page2-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 11px;
+    }
+
+    .page2-name {
+      font-size: 11pt;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .page2-meta {
+      font-size: 8pt;
+      color: var(--muted);
+    }
+
+    /* Compact 2-Column Bottom Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
+    }
+
+    .cert-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+      font-size: 8.35pt;
+      color: var(--body);
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .cert-list li {
+      position: relative;
+      padding-left: 10px;
+    }
+
+    .cert-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .info-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 8.35pt;
+      color: var(--body);
+      line-height: 1.44;
+    }
+
+    .info-card p {
+      margin-bottom: 4px;
+    }
+
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-card strong {
+      color: var(--navy);
+    }
+
+    .academic-note {
+      margin-top: 6px;
+      padding: 6.5px 9px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 8.2pt;
+      color: var(--body);
+      line-height: 1.4;
+      border-radius: 0 5px 5px 0;
+    }
+
+    .page-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.6pt;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page">
+    <div class="top-bar"></div>
+
+    <header class="header">
+      <div class="header-left">
+        <h1 class="name">Diya Saadeh</h1>
+        <div class="role">Full-Stack &amp; Cross-Platform Software Developer</div>
+        <div class="contact-row">
+          <span class="contact-item">Amman, Jordan</span>
+          <span class="contact-dot">·</span>
+          <span class="contact-item">+962 780 552 928</span>
+          <span class="contact-dot">·</span>
+          <span class="contact-item">Saadeh.diya@yahoo.com</span>
+          <span class="contact-dot">·</span>
+          <span class="contact-item">linkedin.com/in/diya-saadeh</span>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img src="../public/assets/portrait.jpg" alt="Diya Saadeh" />
+      </div>
+    </header>
+
+    <!-- Summary -->
+    <section class="section">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary-text">
+        Computer Information Systems graduate and full-stack software developer experienced in designing and shipping
+        production-grade web, desktop, and mobile systems. Proven across multi-tenant SaaS architectures (PostgreSQL
+        Row-Level Security &amp; schema-per-tenant), modern TypeScript/React/Next.js/NestJS/Fastify backends, real-time
+        financial analytics terminals, native Rust/Direct2D Windows shells, and Kotlin Android applications. Strong
+        focus on data integrity, regional compliance (Jordan JoFotara e-invoicing, 3-decimal JOD), bilingual English/Arabic
+        RTL interfaces, and automated testing.
+      </p>
+    </section>
+
+    <!-- Technical Skills -->
+    <section class="section">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <span class="skill-label">Languages</span>
+          <span class="skill-val">TypeScript, JavaScript (ES6+), Python, Rust, Kotlin, Java, SQL, C#, PHP, C++, HTML5, CSS3</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Frontend &amp; UI</span>
+          <span class="skill-val">React 18/19, Next.js 15 (App Router), Vite, Tailwind CSS, Bootstrap, Radix UI, TanStack Query, Recharts, Plotly Dash, TradingView LWC, i18next (EN/AR RTL)</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Backend &amp; APIs</span>
+          <span class="skill-val">Node.js, NestJS, Fastify, Express, Laravel, ASP.NET MVC, WebSockets / Socket.IO, RESTful APIs, OpenAPI/Swagger, Zod, Stripe Webhooks, JoFotara UBL 2.1</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Databases &amp; Data</span>
+          <span class="skill-val">PostgreSQL 16 (FORCE RLS, Schema-per-Tenant, tsvector, btree_gist), MySQL, SQLite (WAL), Redis, Firebase (Auth, RTDB, Storage, FCM), Prisma, Drizzle ORM, SQLAlchemy, S3/MinIO</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Desktop &amp; Mobile</span>
+          <span class="skill-val">Electron, Android SDK 35 (ViewBinding, Coroutines), React Native / Expo, Capacitor (Offline PWA), Direct2D / DirectComposition / Win32</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Architecture &amp; Tools</span>
+          <span class="skill-val">Multi-Tenant SaaS, RBAC, JWT/TOTP MFA, AES-256-GCM &amp; Ed25519, Double-Entry Ledgers, WCAG AA Tokens, Docker, Caddy, Turborepo, Git/GitHub Actions, Vitest, Playwright, pytest</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section">
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <span class="entry-title">IT Manager</span>
+            <span class="entry-org"> — Newdown for Medical Devices &amp; Cosmetics</span>
+          </div>
+          <span class="entry-date">Mar 2026 – Sep 2026</span>
+        </div>
+        <div class="entry-meta">Amman, Jordan · 6 Months</div>
+        <ul class="bullets">
+          <li>Managed IT infrastructure, office systems, networking, and day-to-day technical operations across the organization.</li>
+          <li>Oversaw internal software systems, workstation administration, data security practices, and technical vendor coordination.</li>
+          <li>Supported digital workflow improvements and resolved hardware, software, and connectivity issues to maintain uninterrupted operations.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <span class="entry-title">Full-Stack Developer Intern</span>
+            <span class="entry-org"> — Token Masters</span>
+          </div>
+          <span class="entry-date">Jun 2025 – Aug 2025</span>
+        </div>
+        <div class="entry-meta">Amman, Jordan (Hybrid)</div>
+        <ul class="bullets">
+          <li>Developed and maintained full-stack web applications in live client environments using <strong>JavaScript, React.js, Laravel, and MySQL</strong>.</li>
+          <li>Built responsive, accessible user interfaces with <strong>Tailwind CSS and Bootstrap</strong>, ensuring clean cross-browser compatibility.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Key Projects (Page 1: Top 2 Flagship Systems) -->
+    <section class="section" style="margin-bottom: 0;">
+      <h2 class="section-title">Key Software Engineering Projects</h2>
+
+      <div class="project-item">
+        <div class="project-head">
+          <div>
+            <span class="project-name">Unified Accounting System</span>
+            <span class="project-sub"> · Multi-Tenant White-Label SaaS ERP &amp; JoFotara Platform</span>
+          </div>
+          <span class="entry-date">Sep 2026 – Dec 2026</span>
+        </div>
+        <div class="project-stack">TypeScript · NestJS 11 · Fastify 5 · Next.js 15 · PostgreSQL 16 (FORCE RLS) · Drizzle · Electron 34 · React Native · decimal.js · Docker/Caddy</div>
+        <ul class="bullets">
+          <li>Architected a 49k-LOC, 9-package Turborepo monorepo spanning Web SaaS, Super Admin, Windows Desktop, and Mobile clients with database-enforced <strong>PostgreSQL FORCE RLS</strong> isolation and a 3-layer security pipeline (Auth, Subscription, RBAC).</li>
+          <li>Implemented 10 accounting/ERP modules with zero-float <strong>decimal.js</strong> double-entry journals, native Jordan ISTD <strong>JoFotara UBL 2.1</strong> XML e-invoicing (AES-256-GCM credentials + DB immutability triggers), and 12 WCAG 2.2 AA bilingual EN/AR themes.</li>
+          <li>Engineered an asymmetric <strong>Ed25519</strong> white-label desktop provisioner generating signed tenant kits, pure-TS <code>.ico</code> icons, and PKZIP installers for one shared Electron shell, verified via Vitest + in-process PGlite RLS integration tests.</li>
+        </ul>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head">
+          <div>
+            <span class="project-name">CLINIC OS v2.1</span>
+            <span class="project-sub"> · Multi-Tenant White-Label Healthcare EHR &amp; Operations System</span>
+          </div>
+          <span class="entry-date">May 2026 – Aug 2026</span>
+        </div>
+        <div class="project-stack">TypeScript · React 18 · Fastify 5 · PostgreSQL 16 (Schema-per-Tenant) · Redis · Socket.IO · Electron 33 · Expo · OpenAPI 3.0</div>
+        <ul class="bullets">
+          <li>Built a 34k-LOC multi-branch EHR covering scheduling, SOAP consultations, labs, billing (2dp &amp; 3dp JOD), insurance, and inventory with PostgreSQL <strong>EXCLUDE USING gist</strong> constraints eliminating doctor/room double-bookings atomically.</li>
+          <li>Developed a <strong>300-entry Jordan Medicine Catalog</strong> with EN/AR drug-allergy cross-reactivity blocking (HTTP 422 audited override), HIPAA/PDPL <strong>AES-256-GCM + HMAC blind-index</strong> PII encryption, and SQL triggers protecting signed records.</li>
+          <li>Shipped 10-role RBAC with TOTP MFA, real-time Socket.IO tenant rooms, a zero-dependency PDF 1.4 generator, and packaged Windows NSIS &amp; Portable <code>.exe</code> desktop installers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="page-footer">
+      <span>Diya Saadeh · Full-Stack &amp; Cross-Platform Software Developer</span>
+      <span>Page 1 of 2</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page">
+    <div class="top-bar"></div>
+
+    <div class="page2-header">
+      <span class="page2-name">Diya Saadeh</span>
+      <span class="page2-meta">Saadeh.diya@yahoo.com · +962 780 552 928 · linkedin.com/in/diya-saadeh</span>
+    </div>
+
+    <!-- Additional Projects -->
+    <section class="section">
+      <h2 class="section-title">Additional Engineering Projects</h2>
+
+      <div class="project-item">
+        <div class="project-head">
+          <div>
+            <span class="project-name">Harmony Taskbar</span>
+            <span class="project-sub"> · Native Rust &amp; Direct2D Windows 11 Desktop Shell &amp; Productivity Suite</span>
+          </div>
+          <span class="entry-date">Feb 2026 – Apr 2026</span>
+        </div>
+        <div class="project-stack">Rust (Edition 2021) · Direct2D · DirectComposition · DirectWrite (RTL) · Win32/WinRT · DPAPI · WinRT Media OCR</div>
+        <ul class="bullets">
+          <li>Built a privacy-first Windows 11 shell compiling to a standalone <strong>4.59 MB static Rust binary</strong> with floating acrylic taskbar islands, Quick Settings, DPAPI clipboard vault (OCR &amp; QR), AI agent monitors, and offline Islamic Center across 40 RTL languages.</li>
+        </ul>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head">
+          <div>
+            <span class="project-name">Molotov Trading Bot</span>
+            <span class="project-sub"> · Autonomous 6-Agent Binance Spot Engine &amp; Quant Terminal</span>
+          </div>
+          <span class="entry-date">Nov 2025 – Jan 2026</span>
+        </div>
+        <div class="project-stack">TypeScript 5.7 · React 19 · Vite 8 · Tailwind v4 · Express · WebSockets · SQLite (WAL) · Telegram Bot API · C# Launcher</div>
+        <ul class="bullets">
+          <li>Engineered a transparent Log-First <strong>6-Agent state machine</strong> (SCAN → CHECK → SIZE → EXEC → LOG → EQUITY) and 14-module Adaptive Spot Quant Engine across 50 Halal Binance pairs with SQLite WAL persistence, drawdown kill switches, and <strong>205 automated tests</strong>.</li>
+          <li>Built a zero-divergence faithful replay backtester (Monte Carlo + walk-forward validation), autonomous Telegram polling bot, authenticated LAN Mobile Gateway, and native C# Windows anti-sleep launcher.</li>
+        </ul>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head">
+          <div>
+            <span class="project-name">TechZone</span>
+            <span class="project-sub"> · Full-Stack Bilingual E-Commerce Storefront &amp; Retail ERP Dashboard</span>
+          </div>
+          <span class="entry-date">Sep 2025 – Nov 2025</span>
+        </div>
+        <div class="project-stack">Next.js 15 · React 19 · TypeScript · Prisma 6 · PostgreSQL (tsvector) · NextAuth v5 · Stripe · Resend · Radix UI · Playwright</div>
+        <ul class="bullets">
+          <li>Built a 24k-LOC bilingual EN/AR RTL electronics storefront paired with a <strong>31-page multi-role Admin ERP</strong> (25 Prisma models) managing suppliers, purchase orders, stock alerts, employees, CSV bulk catalog imports, and DB-driven live store themes.</li>
+          <li>Implemented PostgreSQL <code>tsvector</code> full-text + variant/spec search with live facets, 4-product comparison, atomic Stripe/COD checkout transactions, and a passing Playwright E2E test suite.</li>
+        </ul>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head">
+          <div>
+            <span class="project-name">Crypto Spot Terminal (MTCS)</span>
+            <span class="project-sub"> · 9-Tab Real-Time Market Analytics &amp; 7-Day Forecasting Terminal</span>
+          </div>
+          <span class="entry-date">Mar 2025 – May 2025</span>
+        </div>
+        <div class="project-stack">Python 3.13 · Plotly Dash 4 · TradingView Lightweight Charts · ccxt.pro · scikit-learn (DBSCAN) · vectorbt · SQLAlchemy · pytest</div>
+        <ul class="bullets">
+          <li>Developed a 9-tab live analytics terminal with zero-flicker browser WebSocket charting, <strong>DBSCAN ML-clustered Support/Resistance zones</strong>, look-ahead-free multi-timeframe <code>vectorbt</code> backtesting, 7-day GBM forecasting, macro news guards, EN/AR RTL toggle, and <strong>104 pytest tests</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head">
+          <div>
+            <span class="project-name">Tape Major</span>
+            <span class="project-sub"> · Precision Edge-Banding Roll Length &amp; Weight Calculator (PWA &amp; Android)</span>
+          </div>
+          <span class="entry-date">Nov 2024 – Jan 2025</span>
+        </div>
+        <div class="project-stack">HTML5 · CSS3 · Vanilla JavaScript (ES6+) · Dynamic SVG · Service Worker (PWA) · Capacitor 8.5 · Android SDK 35</div>
+        <ul class="bullets">
+          <li>Built a zero-dependency offline PWA and Capacitor Android APK for Eiad Saadeh Carpentry computing annular roll length, wraps, and weight with a live proportional SVG cross-section visualizer and bilingual EN/AR RTL UI.</li>
+        </ul>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head">
+          <div>
+            <span class="project-name">Crafts — Empowering Crafters</span>
+            <span class="project-sub"> · Native Android Social Commerce Platform (Graduation Project)</span>
+          </div>
+          <span class="entry-date">Jan 2024 – Jun 2024 · v2.1 (2025)</span>
+        </div>
+        <div class="project-stack">Kotlin 2.0 · Android SDK 35 · ViewBinding · Firebase (Auth, Realtime DB, Storage, FCM) · Kotlin Coroutines · Glide · SQLite</div>
+        <ul class="bullets">
+          <li>Built and modernized an 88-file native Android social commerce app for artisans and skilled tradespeople featuring real-time feeds, 1-to-1 Firebase chat with seen receipts, Coroutine WebP image compression, and Light/Dark workshop themes (verified 14.8 MB SDK 35 APK).</li>
+        </ul>
+      </div>
+
+      <div class="academic-note">
+        <strong>Earlier Academic Projects (2022 – 2024):</strong>
+        <strong>EmoClassify</strong> — Tweet emotion classification model using TF-IDF &amp; Linear SVC;
+        <strong>Number Plate Detection System</strong> — AI-based license plate recognition for street cameras;
+        <strong>University Website Design</strong> — Responsive cross-browser site built with HTML5, CSS3 &amp; Bootstrap.
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <span class="entry-title">Bachelor of Science in Computer Information Systems</span>
+            <span class="entry-org"> — Tafila Technical University</span>
+          </div>
+          <span class="entry-date">Oct 2020 – Jun 2024</span>
+        </div>
+        <div class="entry-meta">Tafila, Jordan · Grade: Good</div>
+        <ul class="bullets">
+          <li><strong>Relevant Coursework:</strong> Web Development, Database Management, Object-Oriented Programming, Software Engineering.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Bottom 2-Column: Certifications & Additional Info -->
+    <div class="two-col">
+      <section class="section" style="margin-bottom: 0;">
+        <h2 class="section-title">Certifications &amp; Courses</h2>
+        <ul class="cert-list">
+          <li><strong>Meta</strong> — SQL Basics</li>
+          <li><strong>ASP.NET (MVC)</strong> — Intro Course</li>
+          <li>JavaScript Fundamentals</li>
+          <li>React Basics</li>
+          <li>Laravel Basics</li>
+          <li>Bootstrap Web Design</li>
+        </ul>
+      </section>
+
+      <section class="section" style="margin-bottom: 0;">
+        <h2 class="section-title">Languages &amp; Additional Skills</h2>
+        <div class="info-card">
+          <p><strong>Languages:</strong> Arabic (Native), English (Proficient)</p>
+          <p><strong>Design &amp; Creative:</strong> Adobe Photoshop, AutoCAD, Canva, Social Media Marketing</p>
+          <p><strong>Soft Skills:</strong> Communication, Teamwork, Creativity, Time Management, Decision Making, Working Under Pressure</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="page-footer">
+      <span>Diya Saadeh · Amman, Jordan</span>
+      <span>Page 2 of 2</span>
+    </div>
+  </div>
+
+</body>
+</html>
