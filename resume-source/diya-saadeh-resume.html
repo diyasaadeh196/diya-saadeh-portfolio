@@ -103,10 +103,19 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 12px;
-      margin-top: 8px;
-      font-size: 8.5pt;
+      gap: 3px 10px;
+      margin-top: 6px;
+      font-size: 8.3pt;
       color: var(--body);
+    }
+
+    .contact-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3px 10px;
+      margin-top: 2.5px;
+      font-size: 8.2pt;
     }
 
     .contact-item {
@@ -115,6 +124,15 @@
       gap: 5px;
       text-decoration: none;
       color: var(--body);
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--accent-dark);
+      font-weight: 600;
     }
 
     .contact-dot {
@@ -413,11 +431,14 @@
         <div class="contact-row">
           <span class="contact-item">Amman, Jordan</span>
           <span class="contact-dot">·</span>
-          <span class="contact-item">+962 780 552 928</span>
+          <a class="contact-item" href="tel:+962780552928">+962 780 552 928</a>
           <span class="contact-dot">·</span>
-          <span class="contact-item">Saadeh.diya@yahoo.com</span>
+          <a class="contact-item" href="mailto:Saadeh.diya@yahoo.com">Saadeh.diya@yahoo.com</a>
+        </div>
+        <div class="contact-links-row">
+          <a class="contact-link" href="https://diya-saadeh-portfolio.saadeh-diya.workers.dev">Portfolio: diya-saadeh-portfolio.saadeh-diya.workers.dev</a>
           <span class="contact-dot">·</span>
-          <a class="contact-item" href="https://www.linkedin.com/in/diya-saadeh-641b33359">linkedin.com/in/diya-saadeh-641b33359</a>
+          <a class="contact-link" href="https://www.linkedin.com/in/diya-saadeh-641b33359">LinkedIn: linkedin.com/in/diya-saadeh-641b33359</a>
         </div>
       </div>
       <div class="portrait-wrap">
@@ -552,7 +573,10 @@
 
     <div class="page2-header">
       <span class="page2-name">Diya Saadeh</span>
-      <span class="page2-meta">Saadeh.diya@yahoo.com · +962 780 552 928 · linkedin.com/in/diya-saadeh-641b33359</span>
+      <span class="page2-meta">
+        <a href="https://diya-saadeh-portfolio.saadeh-diya.workers.dev" style="color:var(--accent-dark);text-decoration:none;font-weight:600;">diya-saadeh-portfolio.saadeh-diya.workers.dev</a>
+        · Saadeh.diya@yahoo.com · +962 780 552 928
+      </span>
     </div>
 
     <!-- Additional Projects -->
