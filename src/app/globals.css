@@ -19,6 +19,13 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  --font-inter: "Inter";
+  --font-space-grotesk: "Space Grotesk";
+  --font-jetbrains-mono: "JetBrains Mono";
+  --font-arabic: "Vazirmatn";
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
