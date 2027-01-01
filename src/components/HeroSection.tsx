@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Download,
+  Github,
   Linkedin,
   Mail,
   MapPin,
@@ -87,6 +88,16 @@ export function HeroSection() {
 
           {/* Verified Social & Location Row */}
           <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#111318] px-3.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-[#0f755d] hover:text-white"
+            >
+              <Github className="h-4 w-4 text-[#2ea384]" />
+              GitHub
+            </a>
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"

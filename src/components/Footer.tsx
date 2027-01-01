@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Linkedin, Mail, Phone, Download } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, Download } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { useLanguage } from "@/components/LanguageProvider";
 import { UI_AR } from "@/data/translations";
@@ -72,6 +72,15 @@ export function Footer() {
               >
                 <Mail className="h-4 w-4 text-[#2ea384]" />
                 <span dir="ltr">{PROFILE.email}</span>
+              </a>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition-colors hover:text-[#45bfa0]"
+              >
+                <Github className="h-4 w-4 text-[#2ea384]" />
+                <span dir="ltr">{PROFILE.githubHandle}</span>
               </a>
               <a
                 href={PROFILE.linkedinUrl}

@@ -490,6 +490,8 @@ export const PROJECTS: ProjectItem[] = [
         kind: "screenshot",
       },
     ],
+    liveDemoUrl: "https://github.com/diyasaadeh196/harmony-taskbar/releases/latest",
+    sourceCodeUrl: "https://github.com/diyasaadeh196/harmony-taskbar",
   },
   {
     slug: "crypto-spot-terminal",

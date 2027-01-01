@@ -38,6 +38,8 @@ export const PROFILE = {
   phone: "+962 780 552 928",
   linkedinUrl: "https://www.linkedin.com/in/diya-saadeh-641b33359",
   linkedinHandle: "linkedin.com/in/diya-saadeh-641b33359",
+  githubUrl: "https://github.com/diyasaadeh196",
+  githubHandle: "github.com/diyasaadeh196",
   resumePath: "/resume/Diya_Saadeh_Resume.pdf",
   portraitPath: "/assets/portrait.jpg",
   availability: "Available for work",

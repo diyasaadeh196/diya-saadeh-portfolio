@@ -6,6 +6,7 @@ import {
   Check,
   Clock,
   Copy,
+  Github,
   Linkedin,
   Mail,
   MapPin,
@@ -112,6 +113,24 @@ export function ContactSection() {
                 )}
               </button>
             </div>
+
+            {/* GitHub Card */}
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="surface-card surface-card-hover flex items-center gap-4 rounded-2xl p-5"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#0d6e57]/70 bg-[#00392C]/65 text-[#45bfa0]">
+                <Github className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-xs font-medium text-slate-400">GitHub</div>
+                <div dir="ltr" className="truncate text-sm font-semibold text-white">
+                  {PROFILE.githubHandle}
+                </div>
+              </div>
+            </a>
 
             {/* LinkedIn Card */}
             <a

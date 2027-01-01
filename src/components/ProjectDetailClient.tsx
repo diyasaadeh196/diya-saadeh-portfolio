@@ -7,6 +7,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Cpu,
+  Download,
   ExternalLink,
   GitBranch,
   Layers,
@@ -87,8 +88,17 @@ export function ProjectDetailClient({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-[#0f755d]/75 bg-[#00392C] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#004d3b]"
                 >
-                  {isRtl ? UI_AR.projects.liveDemo : "Live Demo"}
-                  <ExternalLink className="h-4 w-4" />
+                  {project.liveDemoUrl.includes("/releases") ? (
+                    <>
+                      <Download className="h-4 w-4" />
+                      {isRtl ? "تحميل التطبيق" : "Download App"}
+                    </>
+                  ) : (
+                    <>
+                      {isRtl ? UI_AR.projects.liveDemo : "Live Demo"}
+                      <ExternalLink className="h-4 w-4" />
+                    </>
+                  )}
                 </a>
               )}
               {project.sourceCodeUrl && (
