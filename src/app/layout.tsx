@@ -2,24 +2,36 @@ import type { Metadata } from "next";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
+const SITE_URL = "https://diya-saadeh-portfolio.saadeh-diya.workers.dev";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Diya Saadeh | Full-Stack & Cross-Platform Software Developer",
   description:
-    "Portfolio of Diya Saadeh — Computer Information Systems graduate and software developer building multi-tenant SaaS systems, desktop shells, financial analytics terminals, and mobile applications.",
+    "Portfolio of Diya Saadeh — Computer Information Systems graduate and software developer building multi-tenant SaaS systems, Harmony Taskbar for Windows 11, financial analytics terminals, and mobile applications.",
   keywords: [
     "Diya Saadeh",
     "Software Developer",
     "Full-Stack Developer",
+    "Harmony Taskbar",
+    "Windows 11 Taskbar",
+    "Rust Direct2D",
     "Next.js",
     "TypeScript",
     "React",
     "NestJS",
     "PostgreSQL",
-    "Rust",
     "Kotlin",
     "Amman Jordan",
   ],
-  authors: [{ name: "Diya Saadeh" }],
+  authors: [{ name: "Diya Saadeh", url: SITE_URL }],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -29,8 +41,25 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Diya Saadeh | Full-Stack & Cross-Platform Software Developer",
     description:
-      "Multi-tenant SaaS systems, desktop applications, financial analytics terminals, and mobile apps engineered by Diya Saadeh.",
+      "Multi-tenant SaaS systems, Harmony Taskbar for Windows 11, financial analytics terminals, and mobile apps engineered by Diya Saadeh.",
+    url: SITE_URL,
+    siteName: "Diya Saadeh Portfolio",
     type: "website",
+    images: [
+      {
+        url: "/images/projects/cover-harmony.png",
+        width: 1600,
+        height: 900,
+        alt: "Diya Saadeh — Software Developer Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Diya Saadeh | Full-Stack & Cross-Platform Software Developer",
+    description:
+      "Multi-tenant SaaS systems, Harmony Taskbar for Windows 11, financial analytics terminals, and mobile apps.",
+    images: ["/images/projects/cover-harmony.png"],
   },
 };
 

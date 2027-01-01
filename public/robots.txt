@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://diya-saadeh-portfolio.saadeh-diya.workers.dev/sitemap.xml
